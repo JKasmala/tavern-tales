@@ -18,7 +18,7 @@ export async function render({ cid, state }) {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const opt = (v, label, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${label}</option>`;
   return `
-  ${cid ? `<div class="crumb">${esc(state.campaign.name)}</div>` : '<div class="crumb"><a href="#/">← Campaigns</a></div>'}
+  ${cid ? `<div class="crumb"><a href="#/c/${cid}/party">← ${esc(state.campaign.name)}</a></div>` : '<div class="crumb"><a href="#/">← Campaigns</a></div>'}
   <div class="topbar"><h1>Settings</h1></div>
 
   <details class="card framed" ${s.claudeKey && s.assemblyKey ? '' : 'open'}>${corners()}

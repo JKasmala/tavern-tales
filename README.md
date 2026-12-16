@@ -91,7 +91,7 @@ The app is a plain folder of files with no build step.
 3. In the repository, go to **Settings → Pages**, set *Source: Deploy from a branch*, *Branch: `main` / root*, then **Save**.
 4. After a minute the app is live at `https://<your-username>.github.io/tavern-tales/`. Share that link.
 
-To ship an update, upload the changed files and raise `VERSION` in `sw.js` (for example `tt-v6`). Installed copies pick up the update the next time they open.
+To ship an update, upload the changed files and raise `VERSION` in `sw.js` (for example `tt-v7`). Installed copies pick up the update the next time they open.
 
 To try it on your own computer: run `python3 -m http.server 5173` in this folder and open http://localhost:5173.
 
