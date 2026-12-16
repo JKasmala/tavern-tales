@@ -5,6 +5,7 @@ import { THEMES, themeTile, fillTilePreviews, themeById } from '../themes.js';
 import * as claude from '../ai/claude.js';
 import * as aai from '../ai/assemblyai.js';
 import { voices, onVoicesChanged, speak, canSpeak, canRecognize } from '../voice/speech.js';
+import { EDITIONS, EDITION_LIST, rulesOf, activeOptions, saveRules } from '../table-rules.js';
 
 export const key = 'settings';
 
@@ -75,6 +76,13 @@ export async function render({ cid, state }) {
     <p class="small muted">Connecting the phones needs an internet connection and the app’s secure https:// link. A free public matchmaking server (PeerJS) introduces the devices; the audio then goes straight between them. Your API keys stay on this device.</p>
   </div>
 
+  ${cid ? (() => { const r = rulesOf(state.campaign); const n = activeOptions(r).length; return `<div class="card"><h2>Rules</h2>
+    <p class="small muted">Which rules this campaign plays with. The Rules library, the players’ phones and the Chronicler all follow this.</p>
+    <div class="field" style="max-width:320px"><label for="rules-ed">Edition</label><select id="rules-ed">${EDITION_LIST.map((e) => `<option value="${e.id}" ${r.edition === e.id ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></div>
+    <p class="small">${n ? `${n} optional rule${n === 1 ? '' : 's'} chosen` : 'No optional rules chosen'}${r.house.trim() ? ', plus house rules' : ''}${r.hidden.length ? `; ${r.hidden.length} shelf${r.hidden.length === 1 ? '' : 'ves'} hidden from players` : ''}.</p>
+    <a class="btn ghost small" href="#/c/${cid}/rules/table">Optional rules, house rules and hidden shelves →</a>
+  </div>`; })() : ''}
+
   <div class="card"><h2>Read aloud &amp; voice</h2>
     ${canSpeak ? `<div class="fields">
       <div class="field" style="grid-column:1/-1"><label for="ttsVoice">Voice</label><select id="ttsVoice" data-s="ttsVoice"></select></div>
@@ -136,6 +144,10 @@ export function bind(root, { cid, state, rerender }) {
       const v = t.type === 'checkbox' ? t.checked : t.type === 'range' ? Number(t.value) : t.value.trim();
       await save({ [t.dataset.s]: v });
       if (t.dataset.s === 'nameDisplay') toast('Saved');
+    } else if (t.id === 'rules-ed') {
+      const r = await saveRules(cid, { edition: t.value });
+      state.campaign.rules = r;
+      toast(`This campaign now plays the ${EDITIONS[r.edition].name}`);
     } else if (t.dataset.pcolor) {
       const p = await db.get('players', t.dataset.pcolor);
       p.color = t.value; await db.put('players', p);

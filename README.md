@@ -62,6 +62,17 @@ Phones can only use their microphones when the app is opened from its **https://
 - **Combat:** add the party and monsters, roll initiative, then step through turns and rounds. Damage, healing and conditions go straight onto the character sheets (with Undo). Players see the turn order on their phones, and their phone buzzes on their turn. Monster HP stays hidden from players: they only see *Healthy*, *Bloodied* or *Down*. At the end, the app can split the XP across the party.
 - **On a sheet:** take damage (temporary HP goes first), heal, death saves, short and long rests, inspiration, conditions and spell slots.
 
+### Rules library
+Tap **Rules** for a searchable rules reference built from the free 5th-edition System Reference Document (SRD 5.2.1, the 2024 rules). It has how to play, the rules glossary, conditions, classes with level tables, species, backgrounds, feats, 339 spells, 341 monsters, equipment and 277 magic items. Type anything in the search box: it searches names first, then the full text, and also finds your campaign's own lore. Spells, monsters and magic items have filters (level, class, school, CR, type, rarity). Dice in the text, like *8d6* or *Attack Roll: +9*, roll when you tap them. The library is saved on the device, so it works without signal. The credit for the SRD is under **About this content** at the bottom of the library.
+
+**Choosing your table's rules.** Each campaign picks which rules it plays with. In the library, press **Choose rules** (or go to **Settings → Rules**):
+- **Edition:** the 2024 rules or the 2014 rules (SRD 5.1). The library shows that edition. Anyone can peek at the other edition with the switch at the top, and a banner offers the way back.
+- **Optional rules:** common table choices such as flanking, critical hits, gritty resting, encumbrance and how ability scores are made. Each choice you change shows as a note at the top of the matching rule page.
+- **House rules:** write your own. They show at the top of the library.
+- **Hide shelves from players:** for example, hide Monsters so players don't read stat blocks. Hidden shelves don't show on players' phones and searches there skip them. The DM still sees everything.
+
+Players' phones get the table's rules when they join, and again straight away when the DM changes them; the phone screen has a **Rules library** link. The Chronicler also follows these rules when it answers rules questions.
+
 ## Before the next game
 Open **Recap** and press **Previously on…** for a story-style refresher. Press 🔊 to have it read aloud.
 

@@ -3,6 +3,7 @@
 // they are, and sends its microphone here. All the microphones are mixed into the one
 // session recording, and how loud each phone is gets logged so lines can be credited to
 // the right person. Phones also get their own character sheet, the dice log and combat.
+import { rulesOf } from '../table-rules.js';
 import { db, getSettings, withExtras } from '../db.js';
 import { logRoll, recentRolls } from '../dice.js';
 import { applyChange } from '../changes.js';
@@ -67,6 +68,8 @@ class TableHub {
     this.onPlayer = (e) => this.#sendSheet(e.detail?.playerId);
     this.onRoll = (e) => { if (e.detail.campaignId === this.campaignId) this.broadcast({ t: 'roll', roll: e.detail }); };
     this.onCombat = () => this.#sendCombat();
+    this.onRules = (e) => { if (e.detail?.campaignId === this.campaignId) this.broadcast({ t: 'rules', rules: e.detail.rules }); };
+    window.addEventListener('tt:rules-changed', this.onRules);
     window.addEventListener('tt:player-changed', this.onPlayer);
     window.addEventListener('tt:roll', this.onRoll);
     window.addEventListener('tt:combat', this.onCombat);
@@ -84,6 +87,7 @@ class TableHub {
     window.removeEventListener('tt:player-changed', this.onPlayer);
     window.removeEventListener('tt:roll', this.onRoll);
     window.removeEventListener('tt:combat', this.onCombat);
+    window.removeEventListener('tt:rules-changed', this.onRules);
     try { this.peer?.destroy(); } catch { /* already gone */ }
     this.ctx?.close().catch(() => {});
     if (hub === this) hub = null;
@@ -201,7 +205,7 @@ class TableHub {
     if (msg.t === 'hello') {
       m.device = String(msg.device || '').slice(0, 60);
       const campaign = await db.get('campaigns', this.campaignId);
-      this.#send(m, { t: 'welcome', campaign: campaign?.name || 'Campaign', roster: await this.#roster(), ...this.status });
+      this.#send(m, { t: 'welcome', campaign: campaign?.name || 'Campaign', roster: await this.#roster(), rules: rulesOf(campaign), ...this.status });
       if (msg.playerId) await this.#claim(m, msg.playerId);
       this.#emit();
     } else if (msg.t === 'claim') {

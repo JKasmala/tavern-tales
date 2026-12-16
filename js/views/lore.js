@@ -42,6 +42,8 @@ export function bind(root, { cid, rerender }) {
     root.querySelectorAll('#entries > .card').forEach((c) => c.classList.toggle('hidden', (type !== 'All' && c.dataset.t !== type) || (q && !c.dataset.s.includes(q))));
   };
   $('#search', root).addEventListener('input', filter);
+  const fromLibrary = sessionStorage.getItem('tt-lore-q');
+  if (fromLibrary) { sessionStorage.removeItem('tt-lore-q'); $('#search', root).value = fromLibrary; filter(); }
 
   const open = async (id) => {
     editing = id ? await db.get('lore', id) : { id: uid(), campaignId: cid, type: 'NPC', name: '', details: '' };

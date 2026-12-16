@@ -25,6 +25,8 @@ Where the project stands as of December 16, 2026. For setup steps and day-to-day
 - **Dice (new):** 🎲 on every screen, rolls from sheets (abilities, saves, skills, attacks), advantage/disadvantage, shared game log that goes into the session summary.
 - **Combat tracker (new):** initiative, turns and rounds, monsters with hidden HP, damage/heal/conditions onto sheets with Undo, XP split at the end.
 - **Fuller sheets (new):** saving throws, skills with proficiency/expertise, attacks, spell slots, death saves, inspiration, short and long rests; temporary HP absorbs damage first.
+- **Rules library (new):** searchable SRD 5.2.1 (2024 rules) under Rules: how to play, glossary, conditions, classes, species, backgrounds, feats, spells, monsters, equipment, magic items. Search also covers campaign lore. Filters for spells, monsters and items; tappable dice; works offline. Data is in `data/srd/*.json`, made once by `tools/build_srd.py` (see the top of that file). The CC-BY credit is in the library's "About this content" note.
+- **Table rules (new):** each campaign chooses the 2024 or 2014 rules (SRD 5.1, `data/srd14/`, made by `tools/build_srd14.py`), optional rules, written house rules and shelves hidden from players (`#/c/<cid>/rules/table`, also linked from Settings → Rules). Stored as `campaign.rules`, so it travels in exports. Phones get the rules on joining and on every change; the Chronicler gets them with each question. Notes for the chosen optional rules show on the matching rule pages.
 - **Install and backup:** installs as an app on Android, iPhone, Windows and Mac, and the app screens work without internet. Export and import campaign files, with or without audio. API keys are never included.
 
 ## What's been tested
@@ -69,4 +71,6 @@ Tested in a desktop browser and at phone size:
 - `js/table/`: phones at the table (`hub.js` on the DM's device, `client.js` on phones, `peer.js` connection helpers, `levels.js` who-was-loudest matching)
 - `js/dice.js`, `js/rules.js`: dice and game rules (modifiers, skills, damage, rests)
 - `js/views/`: one file per screen (`join.js` is the phone screen, `combat.js` the tracker, `dice-panel.js` the 🎲 panel)
+- `js/srd.js`, `js/views/rules.js`, `data/srd/` (2024) and `data/srd14/` (2014): the rules library; `tools/build_srd.py`, `tools/build_srd14.py` (shared helpers in `tools/srd_common.py`) and `tools/pdfruns.swift` rebuild its data
+- `js/table-rules.js`: the campaign's rule choices (edition, optional rules, house rules, hidden shelves), the list of optional rules and where each one links in the library
 - `sw.js`: offline caching. Raise `VERSION` after every change so installed copies update.

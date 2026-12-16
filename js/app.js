@@ -12,6 +12,7 @@ import * as lore from './views/lore.js';
 import * as settingsView from './views/settings.js';
 import * as combat from './views/combat.js';
 import * as join from './views/join.js';
+import * as rules from './views/rules.js';
 import { mountDicePanel } from './views/dice-panel.js';
 import { stopSpeaking } from './voice/speech.js';
 import { applyTheme } from './themes.js';
@@ -21,6 +22,8 @@ export const state = { settings: null, campaign: null };
 const ROUTES = [
   [/^#?\/?$/, campaigns],
   [/^#\/settings$/, settingsView],
+  [/^#\/rules(?:\/([^/]+))?(?:\/([^/]+))?$/, rules, ['cat', 'id']],
+  [/^#\/c\/([^/]+)\/rules(?:\/([^/]+))?(?:\/([^/]+))?$/, rules, ['cid', 'cat', 'id']],
   [/^#\/join(?:\/([A-Za-z0-9]*))?$/, join, ['code']],
   [/^#\/c\/([^/]+)\/combat$/, combat, ['cid']],
   [/^#\/c\/([^/]+)\/party$/, party, ['cid']],
@@ -45,8 +48,8 @@ export function applySettings(s) {
 
 function renderNav(cid, current) {
   const items = cid
-    ? [['party', 'Party'], ['sessions', 'Sessions'], ['record', 'Record'], ['combat', 'Combat'], ['recap', 'Recap'], ['lore', 'Lore'], ['settings', 'Settings']]
-    : [['join', 'Join a table'], ['settings', 'Settings']];
+    ? [['party', 'Party'], ['sessions', 'Sessions'], ['record', 'Record'], ['combat', 'Combat'], ['recap', 'Recap'], ['lore', 'Lore'], ['rules', 'Rules'], ['settings', 'Settings']]
+    : [['join', 'Join a table'], ['rules', 'Rules'], ['settings', 'Settings']];
   const link = ([key, label]) => {
     const href = cid ? `#/c/${cid}/${key}` : `#/${key}`;
     return `<a href="${href}" class="${current === key ? 'active' : ''}" ${current === key ? 'aria-current="page"' : ''}>${NAV_ICONS[key]}<span>${label}</span></a>`;
@@ -54,6 +57,7 @@ function renderNav(cid, current) {
   $('#side-nav').innerHTML = items.map(link).join('');
   $('#tab-nav').innerHTML = cid ? items.map(link).join('') : '';
   $('#tab-nav').classList.toggle('hidden', !cid);
+  $('#tab-nav').style.setProperty('--tabs', items.length);
   $('#campaign-switch').innerHTML = state.campaign
     ? `<div class="fell">Campaign</div><strong>${esc(state.campaign.name)}</strong><br><a href="#/">Switch campaign</a>`
     : '';
@@ -86,7 +90,7 @@ export async function route() {
     currentView = view;
     state.campaign = params.cid ? await db.get('campaigns', params.cid) : null;
     if (params.cid && !state.campaign) { location.hash = '#/'; return; }
-    const navKey = { party: 'party', sheet: 'party', sessions: 'sessions', session: 'sessions', mapping: 'sessions', record: 'record', combat: 'combat', recap: 'recap', lore: 'lore', settings: 'settings', join: 'join' };
+    const navKey = { party: 'party', sheet: 'party', sessions: 'sessions', session: 'sessions', mapping: 'sessions', record: 'record', combat: 'combat', recap: 'recap', lore: 'lore', settings: 'settings', join: 'join', rules: 'rules' };
     renderNav(params.cid, navKey[view.key] || (view === settingsView ? 'settings' : ''));
     mountDicePanel(params.cid || null);
     const root = $('#view');

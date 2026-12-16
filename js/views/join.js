@@ -7,11 +7,12 @@ import { roll, d20expr, signed } from '../dice.js';
 import { TableClient } from '../table/client.js';
 import { cleanCode } from '../table/peer.js';
 import { logItem, showRollCard } from './dice-panel.js';
+import { setTableRules, editionName } from '../table-rules.js';
 
 export const key = 'join';
 
 let client = null;
-const ui = { campaign: '', roster: [], sheet: null, rolls: [], combat: null, status: {}, state: 'idle', message: '' };
+const ui = { campaign: '', roster: [], sheet: null, rolls: [], combat: null, status: {}, state: 'idle', message: '', rules: null };
 let redraw = () => {};
 
 function startClient(code) {
@@ -23,7 +24,11 @@ function startClient(code) {
     onLevel: (l) => { const el = document.getElementById('my-level'); if (el) el.style.setProperty('--lvl', l.toFixed(2)); },
     onMessage: (msg) => {
       switch (msg.t) {
-        case 'welcome': Object.assign(ui, { campaign: msg.campaign, roster: msg.roster, status: { recording: msg.recording, paused: msg.paused } }); redraw('all'); break;
+        case 'welcome':
+          Object.assign(ui, { campaign: msg.campaign, roster: msg.roster, status: { recording: msg.recording, paused: msg.paused }, rules: msg.rules || null });
+          if (msg.rules) setTableRules(msg.rules, msg.campaign);
+          redraw('all'); break;
+        case 'rules': ui.rules = msg.rules; setTableRules(msg.rules, ui.campaign); redraw('rules'); break;
         case 'roster': ui.roster = msg.roster; redraw('roster'); break;
         case 'claimed': ui.sheet = withExtras(msg.sheet); ui.rolls = msg.rolls || []; localStorage.setItem('tt-join', JSON.stringify({ code, playerId: msg.playerId })); redraw('all'); break;
         case 'claim-failed': client.playerId = null; toast(msg.message, 'err'); redraw('all'); break;
@@ -183,7 +188,7 @@ export function bind(root, { code }) {
     const body = $('#j-body', jr);
     if (!ui.sheet) { body.innerHTML = ui.state === 'connected' ? pickWho() : ''; return; }
     if (!body.querySelector('#j-sheet') || what === 'all') {
-      body.innerHTML = `<div id="j-mic">${micCard()}</div><div id="j-combat">${combatCard()}</div><div id="j-sheet">${sheetCard()}</div><div id="j-dice">${diceCard()}</div><div id="j-log">${logCard()}</div>
+      body.innerHTML = `<div id="j-mic">${micCard()}</div><div id="j-combat">${combatCard()}</div><div id="j-sheet">${sheetCard()}</div><div id="j-dice">${diceCard()}</div><div id="j-rules">${rulesCard()}</div><div id="j-log">${logCard()}</div>
         <div class="row end"><button class="btn ghost small" id="leave">Leave the table</button></div>`;
       $$('[data-mode]', body).forEach((x) => x.classList.toggle('active', x.dataset.mode === mode));
       return;
@@ -194,6 +199,7 @@ export function bind(root, { code }) {
     if (what === 'combat' || what === 'sheet') $('#j-combat', body).innerHTML = combatCard();
     if (what === 'log') $('#j-log', body).innerHTML = logCard();
     if (what === 'mic') $('#j-mic', body).innerHTML = micCard();
+    if (what === 'rules') $('#j-rules', body).innerHTML = rulesCard();
   };
   startClient(c);
   redraw('all');
@@ -236,6 +242,12 @@ export function bind(root, { code }) {
   jr.addEventListener('submit', (e) => { if (e.target.id === 'expr-form') { e.preventDefault(); const v = $('#expr', jr).value.trim(); if (v) doRoll(v, ''); } });
 
   return () => { document.body.classList.remove('joining'); redraw = () => {}; };
+}
+
+// The rules library opens on this phone with the table's edition, table rules and hidden shelves.
+function rulesCard() {
+  return `<a class="card join-rules" href="#/rules"><span class="ico" aria-hidden="true">📖</span><span><strong>Rules library</strong>
+    <span class="small muted">${ui.rules ? `${esc(editionName(ui.rules.edition))}${(ui.rules.house || '').trim() ? ', with house rules' : ''}. ` : ''}Spells, conditions, monsters and more.</span></span><span aria-hidden="true">›</span></a>`;
 }
 
 // Leaving the join screen for another part of the app keeps the connection; the

@@ -3,6 +3,7 @@
 import Anthropic from 'https://esm.sh/@anthropic-ai/sdk@1.21.0';
 import { displayName } from '../ui.js';
 import { CHANGE_KINDS } from '../changes.js';
+import { rulesOf, rulesForPrompt } from '../table-rules.js';
 
 export const MODELS = [
   ['claude-opus-5-5', 'Claude Opus 5.5 — best quality (default)'],
@@ -233,6 +234,9 @@ Write a "Previously on…" recap to read aloud at the start of the next game. Sp
 // ---------- 4. Ask anything ----------
 export async function answer(settings, { campaign, sessions, players, lore, excerpts }, history, onText) {
   const context = `Campaign: ${campaign.name}
+
+Rules this table plays by (use them when answering rules questions):
+${rulesForPrompt(rulesOf(campaign))}
 
 The party:
 ${rosterText(players)}
