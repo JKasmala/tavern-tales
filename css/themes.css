@@ -1,0 +1,245 @@
+/* Tavern Tales — extra themes and their moving backgrounds.
+   Each theme only sets variables (see the top of styles.css) plus a few flourishes.
+   The moving effects live in .ambient, which js/themes.js fills with particles. */
+
+/* ================= Dragon's Hoard: black velvet, molten gold, dragon scales ================= */
+[data-theme="hoard"] {
+  --bg: #0e0b07; --paper: #1a140c; --paper-2: #231a0f; --ink: #f5e7c6; --ink-soft: #c8ae7a;
+  --crimson: #e8b548; --crimson-2: #a87822; --on-accent: #1c1205; --gold: #f2c75c; --gold-soft: #7d5d1f;
+  --line: rgba(242, 199, 92, .22);
+  --shadow: 0 2px 0 rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.6), 0 0 0 1px rgba(242,199,92,.05);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='16'><path d='M0 16a16 16 0 0 1 32 0M-16 8a16 16 0 0 1 32 0M16 8a16 16 0 0 1 32 0' fill='none' stroke='%23f2c75c' stroke-opacity='.06'/></svg>");
+  --vignette: radial-gradient(ellipse at 50% -10%, rgba(242,170,60,.16), transparent 60%), radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.65) 100%);
+  --chrome-1: #21180c; --chrome-2: #0a0704; --chrome-ink: #f0dcae; --chrome-hi: #ffe39a; --chrome-sub: #b99a5c;
+  --chrome-active: #ffd76a; --chrome-tint: 242, 199, 92; --chrome-border: #c9962e;
+  --hp-1: #a8321c; --hp-2: #f0a03a; --rod-1: #f2c75c; --rod-2: #6b4c14;
+  --btn2-1: #3a2a12; --btn2-2: #1f160a; --btn2-ink: #f5d27a; --btn2-border: #a87822;
+  --pop-bg: #120d07; --pop-hi: #ffd76a; --ok: #a6e39a; --ok-line: #5f9a52;
+  --rec-glow: rgba(255, 190, 80, .85); --highlight: rgba(242, 199, 92, .25);
+  --font-head: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --head-fx: 0 0 18px rgba(242, 180, 70, .28);
+  color-scheme: dark;
+}
+[data-theme="hoard"] h1, [data-theme="hoard"] .brand .name, [data-theme="hoard"] .tt-h {
+  background: linear-gradient(180deg, #fff6d0 0%, #f2c75c 42%, #a87822 56%, #ffe08a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(242,180,70,.25));
+}
+[data-theme="hoard"] .btn:not(.ghost):not(.gold) { background: linear-gradient(180deg, #ffe08a, #e8b548 45%, #a87822); border-color: #6b4c14; }
+[data-theme="hoard"] .card.framed { border-color: #a87822; box-shadow: var(--shadow), inset 0 0 40px rgba(242,199,92,.05); }
+
+/* ================= Arcane Codex: midnight indigo, glowing runes, starlight ================= */
+[data-theme="arcane"] {
+  --bg: #0a0920; --paper: rgba(27, 23, 70, .84); --paper-2: rgba(36, 31, 88, .9); --ink: #ebe8ff; --ink-soft: #aea8e6;
+  --crimson: #9a80ff; --crimson-2: #7d62f5; --on-accent: #0d0a26; --gold: #5ee7ff; --gold-soft: #3e4596;
+  --line: rgba(143, 114, 255, .3);
+  --shadow: 0 0 0 1px rgba(94,231,255,.06), 0 10px 30px rgba(0,0,0,.55), 0 0 32px rgba(143,114,255,.1);
+  --texture: none;
+  --vignette: radial-gradient(ellipse at 15% -5%, rgba(143,114,255,.3), transparent 50%), radial-gradient(ellipse at 95% 105%, rgba(94,231,255,.18), transparent 50%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%);
+  --chrome-1: #19154e; --chrome-2: #07061a; --chrome-ink: #d9d4ff; --chrome-hi: #ffffff; --chrome-sub: #8e88d0;
+  --chrome-active: #7ef0ff; --chrome-tint: 126, 240, 255; --chrome-border: #5b4bd0;
+  --hp-1: #6a4ee6; --hp-2: #5ee7ff; --rod-1: #7ef0ff; --rod-2: #3a2f99;
+  --btn2-1: #8ff3ff; --btn2-2: #22b3d4; --btn2-ink: #04121a; --btn2-border: #1b8aa3;
+  --pop-bg: #0e0c2c; --pop-hi: #7ef0ff; --ok: #7ef0b0; --ok-line: #3fae7f;
+  --rec-glow: rgba(94, 231, 255, .85); --highlight: rgba(94, 231, 255, .22);
+  --head-fx: 0 0 14px rgba(143,114,255,.6), 0 0 2px rgba(94,231,255,.7);
+  --card-fx: blur(8px); --radius: 14px;
+  color-scheme: dark;
+}
+[data-theme="arcane"] .card { border-color: rgba(143,114,255,.35); }
+[data-theme="arcane"] .btn:not(.ghost) { box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 18px rgba(124,92,255,.35); }
+[data-theme="arcane"] .corner, [data-theme="arcane"] .divider { filter: drop-shadow(0 0 4px rgba(94,231,255,.8)); }
+
+/* ================= Elven Grove: sunlit moss, birch bark, falling leaves ================= */
+[data-theme="grove"] {
+  --bg: #dfe7cf; --paper: #f5f8ec; --paper-2: #fbfcf5; --ink: #1c2a1b; --ink-soft: #4f6249;
+  --crimson: #2f6a3b; --crimson-2: #1f4d29; --on-accent: #f3fbef; --gold: #9a8432; --gold-soft: #bccb93;
+  --line: rgba(47, 90, 50, .22);
+  --shadow: 0 2px 0 rgba(30,60,30,.06), 0 10px 26px rgba(30,60,30,.13);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .35  0 0 0 0 .15  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --vignette: radial-gradient(ellipse at 70% -15%, rgba(255,248,190,.75), transparent 55%), radial-gradient(ellipse at center, transparent 58%, rgba(40,80,40,.22) 100%);
+  --chrome-1: #21402a; --chrome-2: #0f2216; --chrome-ink: #e3efd5; --chrome-hi: #f4f9e8; --chrome-sub: #a8c48f;
+  --chrome-active: #d8f0a0; --chrome-tint: 200, 230, 150; --chrome-border: #9a8432;
+  --hp-1: #2f6a3b; --hp-2: #8cc152; --rod-1: #9b7a48; --rod-2: #4e3a1e;
+  --btn2-1: #ecdc94; --btn2-2: #c5ac4c; --btn2-ink: #2a2410; --btn2-border: #9a8432;
+  --pop-bg: #18301f; --pop-ink: #eef7e4; --pop-hi: #d8f0a0;
+  --rec-glow: rgba(120, 200, 90, .85); --highlight: rgba(140, 193, 82, .3);
+  --font-head: "Uncial Antiqua", "Cinzel", Georgia, serif;
+  --radius: 16px;
+  color-scheme: light;
+}
+[data-theme="grove"] .card { border-radius: 18px 6px 18px 6px; }
+[data-theme="grove"] .btn { border-radius: 14px 4px 14px 4px; }
+
+/* ================= Frostfang Keep: frosted glass, ice blue, snowfall ================= */
+[data-theme="frost"] {
+  --bg: #cfe0ec; --paper: rgba(250, 253, 255, .7); --paper-2: rgba(255, 255, 255, .88); --ink: #0f2337; --ink-soft: #46607a;
+  --crimson: #1d5c95; --crimson-2: #123f6b; --on-accent: #f4faff; --gold: #5f9fd1; --gold-soft: #a8cbe6;
+  --line: rgba(30, 80, 130, .2);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 30px rgba(20,60,100,.16);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.2' stroke-linecap='round'><g transform='translate(40 40)'><path d='M0-14V14M-12-7 12 7M-12 7 12-7M0-14l-3-4M0-14l3-4M0 14l-3 4M0 14l3 4'/></g><g transform='translate(130 120) scale(.6)'><path d='M0-14V14M-12-7 12 7M-12 7 12-7M0-14l-3-4M0-14l3-4M0 14l-3 4M0 14l3 4'/></g></g></svg>");
+  --vignette: linear-gradient(180deg, rgba(255,255,255,.65), transparent 35%), radial-gradient(ellipse at 85% 5%, rgba(190,228,255,.9), transparent 45%), radial-gradient(ellipse at 5% 100%, rgba(150,190,230,.6), transparent 50%);
+  --chrome-1: #1c3d5e; --chrome-2: #0a1a2b; --chrome-ink: #dcecfa; --chrome-hi: #ffffff; --chrome-sub: #8fb4d6;
+  --chrome-active: #bfe6ff; --chrome-tint: 191, 230, 255; --chrome-border: #8fb4d6;
+  --hp-1: #1d5c95; --hp-2: #7fc4f0; --rod-1: #f0f8ff; --rod-2: #8fb4d6;
+  --btn2-1: #ffffff; --btn2-2: #d3e7f7; --btn2-ink: #12304d; --btn2-border: #8fb4d6;
+  --pop-bg: #10263c; --pop-ink: #eaf5ff; --pop-hi: #bfe6ff; --ok: #1f6b45; --ok-line: #2f8a5a;
+  --rec-glow: rgba(110, 185, 255, .9); --highlight: rgba(127, 196, 240, .35);
+  --card-fx: blur(14px) saturate(1.3); --radius: 14px;
+  color-scheme: light;
+}
+[data-theme="frost"] .card { border: 1px solid rgba(255,255,255,.8); }
+[data-theme="frost"] h1 { text-shadow: 0 1px 0 #fff, 0 0 18px rgba(127,196,240,.6); }
+
+/* ================= Infernal Forge: charcoal, molten orange, rising embers ================= */
+[data-theme="forge"] {
+  --bg: #110907; --paper: #1d120e; --paper-2: #281812; --ink: #f7e4d4; --ink-soft: #c99e86;
+  --crimson: #ff7a33; --crimson-2: #cc4612; --on-accent: #1d0a03; --gold: #ffb648; --gold-soft: #6b3420;
+  --line: rgba(255, 140, 70, .22);
+  --shadow: 0 2px 0 rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.6), 0 0 26px rgba(255,90,20,.06);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .35  0 0 0 0 .1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --vignette: radial-gradient(ellipse at 50% 115%, rgba(255,90,20,.35), transparent 60%), radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.65) 100%);
+  --chrome-1: #2c130a; --chrome-2: #0b0403; --chrome-ink: #f6d9c2; --chrome-hi: #ffd0a0; --chrome-sub: #c08a6a;
+  --chrome-active: #ffb648; --chrome-tint: 255, 150, 70; --chrome-border: #b24a18;
+  --hp-1: #c02a0a; --hp-2: #ffb648; --rod-1: #ff9a3c; --rod-2: #5a2010;
+  --btn2-1: #3a1e14; --btn2-2: #1f0f0a; --btn2-ink: #ffb648; --btn2-border: #a0461c;
+  --pop-bg: #170a06; --pop-hi: #ffb648; --ok: #a8e07a; --ok-line: #6a9a48;
+  --rec-glow: rgba(255, 110, 30, .9); --highlight: rgba(255, 140, 70, .25);
+  --font-head: "Metamorphous", "Cinzel", Georgia, serif;
+  --head-fx: 0 0 16px rgba(255, 110, 30, .5), 0 1px 0 #000;
+  color-scheme: dark;
+}
+[data-theme="forge"] .btn:not(.ghost):not(.gold) { background: linear-gradient(180deg, #ffb648, #ff7a33 50%, #cc4612); }
+[data-theme="forge"] .btn:not(.ghost):hover { box-shadow: 0 0 22px rgba(255,110,30,.45); }
+[data-theme="forge"] .card { border-top-color: rgba(255,150,70,.4); }
+
+/* ================= Corsair's Chart: sea chart, navy ink, compass rose ================= */
+[data-theme="tide"] {
+  --bg: #e0d3b2; --paper: #f2e8cf; --paper-2: #f9f2df; --ink: #1d2832; --ink-soft: #50606b;
+  --crimson: #1b4f72; --crimson-2: #123a56; --on-accent: #f3f8fb; --gold: #a8823a; --gold-soft: #c9b27a;
+  --line: rgba(30, 70, 100, .22);
+  --shadow: 0 2px 0 rgba(60,50,30,.08), 0 8px 24px rgba(40,50,60,.15);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M0 .5H120M.5 0V120' stroke='%231b4f72' stroke-opacity='.08'/><path d='M0 60.5H120M60.5 0V120' stroke='%231b4f72' stroke-opacity='.04' stroke-dasharray='2 4'/></svg>");
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgba(90,60,25,.28) 100%);
+  --chrome-1: #143651; --chrome-2: #0a1d2c; --chrome-ink: #e6eef3; --chrome-hi: #f7e7b8; --chrome-sub: #9db6c6;
+  --chrome-active: #f2d27a; --chrome-tint: 242, 210, 122; --chrome-border: #a8823a;
+  --rod-1: #8a6438; --rod-2: #3a2614;
+  --pop-bg: #0f2638; --pop-ink: #eef4f8; --pop-hi: #f2d27a;
+  --rec-glow: rgba(30, 110, 170, .85); --highlight: rgba(27, 79, 114, .18);
+  --font-head: "Pirata One", "Cinzel", Georgia, serif;
+  color-scheme: light;
+}
+[data-theme="tide"] h1, [data-theme="tide"] h2 { letter-spacing: .02em; }
+[data-theme="tide"] .card.framed { border-style: double; border-width: 4px; }
+
+/* ================= Necromancer's Crypt: cold stone, bone, spectral green fog ================= */
+[data-theme="crypt"] {
+  --bg: #0b0e0c; --paper: #151a17; --paper-2: #1c231f; --ink: #e2e9de; --ink-soft: #9aab9c;
+  --crimson: #86e08f; --crimson-2: #3f9a50; --on-accent: #07130a; --gold: #d4cbab; --gold-soft: #3d4a40;
+  --line: rgba(134, 224, 143, .18);
+  --shadow: 0 2px 0 rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.65);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .7  0 0 0 0 .6  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --vignette: radial-gradient(ellipse at 50% 120%, rgba(110,220,130,.16), transparent 60%), radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.7) 100%);
+  --chrome-1: #19211c; --chrome-2: #060807; --chrome-ink: #d6e3d4; --chrome-hi: #e9f5e4; --chrome-sub: #8aa08c;
+  --chrome-active: #9cf5a6; --chrome-tint: 156, 245, 166; --chrome-border: #4f5e53;
+  --hp-1: #3f9a50; --hp-2: #b6f0a0; --rod-1: #d4cbab; --rod-2: #5e5844;
+  --btn2-1: #2a332d; --btn2-2: #171d19; --btn2-ink: #d4cbab; --btn2-border: #5e6b60;
+  --pop-bg: #0a0d0b; --pop-hi: #9cf5a6; --ok: #9cf5a6; --ok-line: #4f9a5a;
+  --rec-glow: rgba(120, 240, 140, .85); --highlight: rgba(134, 224, 143, .2);
+  --font-head: "Grenze Gotisch", "Cinzel", Georgia, serif;
+  --head-fx: 0 0 12px rgba(120, 240, 140, .4);
+  color-scheme: dark;
+}
+[data-theme="crypt"] h1, [data-theme="crypt"] h2 { letter-spacing: .04em; }
+[data-theme="crypt"] .card.framed { border-color: #4f5e53; }
+
+/* ================= Moving backgrounds ================= */
+.app { position: relative; z-index: 1; }
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.ambient.mini { position: absolute; z-index: 0; border-radius: inherit; }
+.ambient i { position: absolute; display: block; will-change: transform, opacity; }
+
+/* falling snow */
+.ambient.snow i { top: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o);
+  box-shadow: 0 0 2px rgba(40, 90, 140, .55), 0 0 6px rgba(255, 255, 255, .9); animation: amb-fall var(--d) linear var(--delay) infinite; }
+/* falling leaves */
+.ambient.leaves i { top: -20px; left: var(--x); width: calc(var(--s) * 2.2); height: var(--s); background: var(--c); opacity: var(--o);
+  border-radius: 0 100% 0 100%; animation: amb-fall var(--d) linear var(--delay) infinite, amb-tumble calc(var(--d) / 3) ease-in-out var(--delay) infinite alternate; }
+/* rising embers */
+.ambient.embers i { bottom: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, #fff3c0 0%, #ffb648 35%, #ff5a1a 70%, transparent 72%);
+  box-shadow: 0 0 calc(var(--s) * 2) rgba(255, 110, 30, .7); animation: amb-rise var(--d) linear var(--delay) infinite, amb-flicker .9s steps(3) var(--delay) infinite; }
+/* spectral wisps */
+.ambient.fog i.w { bottom: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,255,205,.9), rgba(120,240,140,.4) 50%, transparent 72%); animation: amb-rise var(--d) ease-in var(--delay) infinite; }
+.ambient.fog i.f { left: -30vw; width: 90vw; height: 45vh; bottom: var(--y); border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(150, 210, 160, .1), transparent 65%); animation: amb-drift var(--d) ease-in-out var(--delay) infinite alternate; }
+/* gold glints */
+.ambient.glint i { left: var(--x); top: var(--y); width: calc(var(--s) * 3); height: calc(var(--s) * 3); background: #ffe7a0;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 4px #f2c75c); opacity: 0; animation: amb-twinkle var(--d) ease-in-out var(--delay) infinite; }
+/* stars */
+.ambient.stars i { left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: #e8f9ff;
+  box-shadow: 0 0 calc(var(--s) * 2.5) rgba(126, 240, 255, .8); opacity: .15; animation: amb-glow var(--d) ease-in-out var(--delay) infinite alternate; }
+/* candle-lit dust */
+.ambient.motes i { left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); opacity: 0;
+  animation: amb-float var(--d) ease-in-out var(--delay) infinite; }
+/* big slow sigils */
+.ambient .sigil { right: -18vmin; top: 8vh; width: 70vmin; height: 70vmin; color: #8f72ff; opacity: .12; animation: spin 140s linear infinite; }
+.ambient .sigil.two { left: -22vmin; right: auto; top: auto; bottom: -20vmin; width: 55vmin; height: 55vmin; color: #5ee7ff; animation-direction: reverse; animation-duration: 200s; }
+.ambient .rose { right: -10vmin; bottom: 4vh; width: 60vmin; height: 60vmin; color: #1b4f72; opacity: .1; animation: spin 240s linear infinite; }
+.ambient.mini .sigil, .ambient.mini .rose { width: 120px; height: 120px; right: -40px; top: auto; bottom: -40px; }
+.ambient.mini .sigil.two { display: none; }
+
+@keyframes amb-fall { from { transform: translate3d(0, -5vh, 0); } to { transform: translate3d(var(--dx), 108vh, 0); } }
+@keyframes amb-rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: var(--o); } 80% { opacity: var(--o); } 100% { transform: translate3d(var(--dx), -100vh, 0); opacity: 0; } }
+@keyframes amb-tumble { from { rotate: -40deg; } to { rotate: 220deg; } }
+@keyframes amb-flicker { 50% { filter: brightness(1.5); } }
+@keyframes amb-drift { from { transform: translate3d(-10vw, 0, 0); } to { transform: translate3d(50vw, -4vh, 0); } }
+@keyframes amb-twinkle { 0%, 70%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 80% { opacity: .95; transform: scale(1) rotate(20deg); } }
+@keyframes amb-glow { from { opacity: .12; } to { opacity: var(--o); } }
+@keyframes amb-float { 0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); } 50% { opacity: var(--o); transform: translate3d(var(--dx), -30px, 0); } }
+/* the mini previews in Settings fall/rise only across their own box */
+.ambient.mini.snow i, .ambient.mini.leaves i { animation-name: amb-fall-mini, amb-tumble; }
+.ambient.mini.embers i, .ambient.mini.fog i.w { animation-name: amb-rise-mini, amb-flicker; }
+@keyframes amb-fall-mini { from { transform: translate3d(0, -10px, 0); } to { transform: translate3d(var(--dx), 130px, 0); } }
+@keyframes amb-rise-mini { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: var(--o); } 100% { transform: translate3d(var(--dx), -130px, 0); opacity: 0; } }
+
+.reduce-motion .ambient, .no-ambient .ambient:not(.mini) { display: none; }
+@media (prefers-reduced-motion: reduce) { .ambient { display: none; } }
+
+/* ================= Theme gallery (Settings) ================= */
+.theme-gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin: 6px 0 14px; }
+.theme-tile {
+  position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; text-align: left; cursor: pointer; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 14px; background: var(--vignette), var(--texture), var(--bg); color: var(--ink);
+  font: inherit; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; min-height: 0;
+}
+.theme-tile:hover { transform: translateY(-3px); }
+.theme-tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.theme-tile.sel { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold), var(--shadow); }
+.theme-tile.sel::after { content: "✓"; position: absolute; top: 8px; right: 8px; z-index: 3; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--crimson); color: var(--on-accent); font-weight: 700; font-size: .9rem; }
+.tt-prev { position: relative; display: grid; grid-template-columns: 26px 1fr; height: 112px; overflow: hidden; }
+.tt-side { background: linear-gradient(180deg, var(--chrome-1), var(--chrome-2)); border-right: 2px solid var(--chrome-border); display: flex; flex-direction: column; gap: 7px; padding: 12px 7px; position: relative; z-index: 1; }
+.tt-side i { display: block; height: 4px; border-radius: 2px; background: var(--chrome-ink); opacity: .55; }
+.tt-side i:first-child { background: var(--chrome-active); opacity: 1; box-shadow: 0 0 6px rgba(var(--chrome-tint), .7); }
+.tt-main { position: relative; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.tt-h { position: relative; z-index: 1; font-family: var(--font-head); color: var(--crimson); font-size: 1.15rem; font-weight: 700; line-height: 1; text-shadow: var(--head-fx); }
+.tt-card { position: relative; z-index: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 7px; display: grid; gap: 4px;
+  backdrop-filter: var(--card-fx); -webkit-backdrop-filter: var(--card-fx); box-shadow: var(--shadow); }
+.tt-card i { display: block; height: 4px; border-radius: 2px; background: var(--ink-soft); opacity: .4; }
+.tt-card i:nth-child(2) { width: 70%; }
+.tt-card b { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--hp-1), var(--hp-2)); width: 80%; }
+.tt-btn { position: relative; z-index: 1; align-self: flex-start; padding: 3px 12px; border-radius: 5px; background: linear-gradient(180deg, var(--crimson), var(--crimson-2)); color: var(--on-accent); font-family: var(--font-ui); font-size: .62rem; font-weight: 700; letter-spacing: .05em; }
+.tt-info { position: relative; z-index: 1; padding: 8px 12px 11px; background: var(--paper); border-top: 1px solid var(--line); }
+.tt-name { font-family: var(--font-head); color: var(--crimson); font-weight: 700; font-size: 1rem; line-height: 1.2; display: flex; gap: 6px; align-items: center; }
+.tt-blurb { font-size: .8rem; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+@media (max-width: 560px) {
+  .theme-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tt-prev { height: 92px; grid-template-columns: 20px 1fr; }
+  .tt-side { padding: 10px 5px; }
+  .tt-info { padding: 7px 9px 9px; }
+  .tt-name { font-size: .88rem; }
+  .tt-blurb { font-size: .72rem; }
+}

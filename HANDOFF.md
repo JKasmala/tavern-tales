@@ -17,7 +17,7 @@ Where the project stands as of December 16, 2026. For setup steps and day-to-day
   - Each change is listed on the session page and on the character's sheet, with Undo and Redo.
 - **Recap:** a "Previously on…" recap and an "Ask the Chronicler" chat, with 🔊 read-aloud and 🎤 to ask out loud.
 - **Customizing:**
-  - speaker colors, three themes (parchment, light, dark) and text size
+  - speaker colors, 10 themes with live previews and moving backgrounds (switch in Settings), and text size
   - how names show, and the transcript style (chat bubbles or compact lines)
   - read-aloud voice, speed and pitch
   - the app's name

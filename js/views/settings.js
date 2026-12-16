@@ -1,6 +1,7 @@
 import { db, getSettings, saveSettings, campaignBundle, deleteCampaign, SPEAKER_PALETTE } from '../db.js';
 import { esc, toast, confirmDialog, download, displayName, divider, corners, $ } from '../ui.js';
 import { applySettings } from '../app.js';
+import { THEMES, themeTile, fillTilePreviews, themeById } from '../themes.js';
 import * as claude from '../ai/claude.js';
 import * as aai from '../ai/assemblyai.js';
 import { voices, onVoicesChanged, speak, canSpeak, canRecognize } from '../voice/speech.js';
@@ -10,7 +11,7 @@ export const key = 'settings';
 let installPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
 
-const DISPLAY_KEYS = ['liveUpdates', 'liveMinutes', 'autoApply', 'autoMatchVoices', 'phonesEditSheets', 'appName', 'theme', 'textSize', 'transcriptStyle', 'nameDisplay', 'ttsVoice', 'ttsRate', 'ttsPitch', 'autoRead', 'reduceMotion', 'claudeModel'];
+const DISPLAY_KEYS = ['liveUpdates', 'liveMinutes', 'autoApply', 'autoMatchVoices', 'phonesEditSheets', 'appName', 'theme', 'textSize', 'transcriptStyle', 'nameDisplay', 'ttsVoice', 'ttsRate', 'ttsPitch', 'autoRead', 'reduceMotion', 'ambient', 'claudeModel'];
 
 export async function render({ cid, state }) {
   const s = state.settings;
@@ -48,9 +49,11 @@ export async function render({ cid, state }) {
     <button class="btn ghost small" id="reset-colors" style="margin-top:10px">Reset to easy-to-tell-apart defaults</button></div>` : ''}
 
   <div class="card"><h2>Look &amp; feel</h2>
+    <label>Theme</label>
+    <div class="theme-gallery" role="group" aria-label="Theme">${THEMES.map((t) => themeTile(t, t.id === themeById(s.theme).id)).join('')}</div>
+    <label class="row" style="font-family:inherit;color:var(--ink);margin-bottom:12px"><input type="checkbox" data-s="ambient" ${s.ambient !== false ? 'checked' : ''}> Moving backgrounds (snow, embers, fireflies…)</label>
     <div class="fields">
       <div class="field"><label for="appName">App name</label><input id="appName" data-s="appName" value="${esc(s.appName)}"></div>
-      <div class="field"><label for="theme">Theme</label><select id="theme" data-s="theme">${opt('parchment', 'Parchment', s.theme)}${opt('light', 'Light', s.theme)}${opt('dark', 'Dungeon at night (dark)', s.theme)}</select></div>
       <div class="field"><label for="transcriptStyle">Transcript view</label><select id="transcriptStyle" data-s="transcriptStyle">${opt('bubbles', 'Chat bubbles', s.transcriptStyle)}${opt('compact', 'Compact lines', s.transcriptStyle)}</select></div>
       <div class="field"><label for="nameDisplay">Show names as</label><select id="nameDisplay" data-s="nameDisplay">${opt('both', 'Character · Real name', s.nameDisplay)}${opt('character', 'Character names', s.nameDisplay)}${opt('real', 'Real names', s.nameDisplay)}</select></div>
     </div>
@@ -132,7 +135,7 @@ export function bind(root, { cid, state, rerender }) {
     if (t.dataset.s) {
       const v = t.type === 'checkbox' ? t.checked : t.type === 'range' ? Number(t.value) : t.value.trim();
       await save({ [t.dataset.s]: v });
-      if (['nameDisplay', 'theme'].includes(t.dataset.s)) toast('Saved');
+      if (t.dataset.s === 'nameDisplay') toast('Saved');
     } else if (t.dataset.pcolor) {
       const p = await db.get('players', t.dataset.pcolor);
       p.color = t.value; await db.put('players', p);
@@ -151,9 +154,17 @@ export function bind(root, { cid, state, rerender }) {
     if (t.dataset.pcolor) recolor(t.dataset.pcolor, t.value);
   });
 
+  fillTilePreviews(root);
+
   root.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.pickTheme) {
+      root.querySelectorAll('.theme-tile').forEach((t) => { const on = t === b; t.classList.toggle('sel', on); t.setAttribute('aria-pressed', on); });
+      await save({ theme: b.dataset.pickTheme });
+      toast(`${themeById(b.dataset.pickTheme).icon} ${themeById(b.dataset.pickTheme).name}`);
+      return;
+    }
     const s = await getSettings();
     if (b.id === 'test-claude') {
       b.disabled = true; b.textContent = 'Testing…';

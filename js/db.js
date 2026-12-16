@@ -77,6 +77,7 @@ export const DEFAULT_SETTINGS = {
   ttsPitch: 1,
   autoRead: false,
   reduceMotion: false,
+  ambient: true, // moving theme backgrounds (snow, embers, ...)
   liveUpdates: true, // update character sheets while recording
   liveMinutes: 3, // how often live updates check the table talk
   autoApply: true, // apply the end-of-session changes without asking

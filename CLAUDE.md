@@ -22,6 +22,7 @@ A companion app for a friend's tabletop fantasy (D&D-style) group of 6 players a
   - Every automatic change goes through `applyChange` and is written to `changelog`.
   - Undo applies the opposite change (a delta); it never restores an old snapshot.
   - Changes fire a `tt:player-changed` event.
+- **Themes**: `js/themes.js` lists them and builds the moving background (`.ambient`); colors are CSS variables. Defaults are in `:root, [data-theme]` at the top of `css/styles.css`; the extra themes are in `css/themes.css`. Use the variables (`--chrome-*`, `--on-accent`, `--pop-*`, `--font-head`, `--font-ui`) instead of fixed colors or fonts, so every theme works.
 - **Service worker** (`sw.js`) loads app files from the network first.
   - **Raise `VERSION` whenever you change any file**, and add any new file to `APP_FILES`.
 

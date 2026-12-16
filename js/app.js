@@ -14,6 +14,7 @@ import * as combat from './views/combat.js';
 import * as join from './views/join.js';
 import { mountDicePanel } from './views/dice-panel.js';
 import { stopSpeaking } from './voice/speech.js';
+import { applyTheme } from './themes.js';
 
 export const state = { settings: null, campaign: null };
 
@@ -35,7 +36,7 @@ const ROUTES = [
 
 export function applySettings(s) {
   state.settings = s;
-  document.documentElement.dataset.theme = s.theme;
+  applyTheme(s.theme, { ambient: s.ambient !== false });
   document.documentElement.style.setProperty('--scale', s.textSize / 100);
   document.documentElement.classList.toggle('reduce-motion', !!s.reduceMotion);
   document.title = s.appName || 'Tavern Tales';

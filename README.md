@@ -72,7 +72,8 @@ You can also ask the Chronicler questions such as *"What was the blacksmith's na
 
 ## Customize
 In **Settings** you can change:
-- the theme (parchment, light or dark)
+- the theme: pick from 10, each previewed live. Parchment, Clean Page and Dungeon at Night, plus Dragon’s Hoard (gold foil and glinting treasure), Arcane Codex (glowing runes and stars), Elven Grove (falling leaves), Frostfang Keep (frosted glass and snow), Infernal Forge (rising embers), Corsair’s Chart (sea chart and compass rose) and Necromancer’s Crypt (green fog and spirit wisps)
+- moving backgrounds on or off (they also switch off with *Turn off animations*)
 - text size
 - each speaker's color
 - how names show
@@ -91,7 +92,7 @@ The app is a plain folder of files with no build step.
 3. In the repository, go to **Settings → Pages**, set *Source: Deploy from a branch*, *Branch: `main` / root*, then **Save**.
 4. After a minute the app is live at `https://<your-username>.github.io/tavern-tales/`. Share that link.
 
-To ship an update, upload the changed files and raise `VERSION` in `sw.js` (for example `tt-v7`). Installed copies pick up the update the next time they open.
+To ship an update, upload the changed files and raise `VERSION` in `sw.js` (for example `tt-v8`). Installed copies pick up the update the next time they open.
 
 To try it on your own computer: run `python3 -m http.server 5173` in this folder and open http://localhost:5173.
 
