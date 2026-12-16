@@ -56,7 +56,7 @@ Tested in a desktop browser and at phone size:
 - Costs, on the friend's own accounts: usually under $1 per 3–4 hour session without live updates, plus roughly $1–2 with them on (an estimate).
 
 ## Next steps
-1. Put it online with GitHub Pages; the README has the steps. Nothing is deployed yet. This is now required for the phones' microphones.
+1. ✅ Online with GitHub Pages at https://jkasmala.github.io/tavern-tales/ (repo `JKasmala/tavern-tales`, branch `main`, root). Pushing to `main` updates the site in about a minute.
 2. Your friend creates his Claude and AssemblyAI keys and tests them in Settings.
 3. Do a short test recording with real keys and check every step.
 4. After a real game, adjust if needed: how often live updates check, the default model, and what counts as a sheet change (`CHANGE_RULES` in `js/ai/claude.js`).

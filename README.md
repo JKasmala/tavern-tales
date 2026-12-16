@@ -83,6 +83,8 @@ In **Settings** you can change:
 ---
 
 ## Putting it online (one time, free, with GitHub Pages)
+**It's online at https://jkasmala.github.io/tavern-tales/** (code: https://github.com/JKasmala/tavern-tales). The steps below are how that was done, if you ever need to do it again.
+
 The app is a plain folder of files with no build step.
 1. Create a free GitHub account and a new **public** repository, for example `tavern-tales`.
 2. Upload every file in this folder to the repository (*Add file → Upload files*).

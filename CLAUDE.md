@@ -33,7 +33,7 @@ A companion app for a friend's tabletop fantasy (D&D-style) group of 6 players a
 - New behavior should be automatic by default, with a switch in Settings and an Undo where it fits.
 - API keys stay in the browser on that device and never go into export files.
 - No official D&D or Wizards of the Coast names, logos or art.
-- **Ask before pushing to GitHub or setting up GitHub Pages.** Nothing is deployed yet.
+- **Ask before pushing to GitHub.** The app is live on GitHub Pages at https://jkasmala.github.io/tavern-tales/ from `JKasmala/tavern-tales` (`main`, root), so every push goes straight to the players.
 
 ## Run and test
 - Start the local server: `python3 -m http.server 5173` in this folder, or preview config `tavern-tales` in `.claude/launch.json`. Then open http://localhost:5173.
