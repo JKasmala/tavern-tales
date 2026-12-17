@@ -203,7 +203,33 @@ function crypt() {
     + svg('sc-b yard', `0 0 ${W} ${H}`, `<path d="${fillUnder(ground, W, H)}"/>${stones}<path class="fence" d="${fence}"/>${deadTree}`);
 }
 
-const SCENES = { parchment, dark: dungeon, hoard, arcane, grove, frost, forge, tide, crypt };
+// ---------- Survival Horror: a heartbeat monitor, a flashlight and dripping walls ----------
+function horror() {
+  const W = 1600; const H = 260; const y0 = 170;
+  let grid = '';
+  for (let x = 0; x <= W; x += 40) grid += `M${x} 0V${H}`;
+  for (let y = 10; y <= H; y += 40) grid += `M0 ${y}H${W}`;
+  let beat = `M0 ${y0}`;
+  for (let x0 = 0; x0 < W; x0 += 400) {
+    const p = (dx, y) => `L${x0 + dx} ${y}`;
+    beat += p(70, y0) + `Q${x0 + 85} ${y0 - 16} ${x0 + 100} ${y0}` + p(140, y0) + p(150, y0 + 12) + p(164, y0 - 118)
+      + p(178, y0 + 28) + p(188, y0) + p(225, y0) + `Q${x0 + 255} ${y0 - 32} ${x0 + 285} ${y0}` + p(400, y0);
+  }
+  const monitor = svg('sc-b ecg', `0 0 ${W} ${H}`, `<path class="grid" d="${grid}"/><path class="trace" d="${beat}"/>`
+    + `<path class="pulse" pathLength="1000" d="${beat}"/>`);
+  const r = seeded(13); let drips = '';
+  let smear = 'M0 0H1600V10';
+  for (let x = 1600; x > 0; x -= 40) smear += `Q${x - 20} ${f(10 + r() * 14)} ${x - 40} ${f(6 + r() * 8)}`;
+  smear += 'V0Z';
+  for (let i = 0; i < 22; i++) {
+    const x = f(40 + r() * 1520); const w = f(1.5 + r() * 3.5); const len = f(20 + r() * r() * 190); const d = f(w * 1.7);
+    drips += `<path d="M${f(x - w)} 0V${len}Q${f(x - d)} ${f(len + d * 2.2)} ${x} ${f(len + d * 2.2)}Q${f(+x + d)} ${f(len + d * 2.2)} ${f(+x + w)} ${len}V0Z"/>`;
+  }
+  return '<div class="sc-glow flash"></div>'
+    + svg('sc-top drips', '0 0 1600 260', `<path d="${smear}"/>${drips}`, 'xMidYMin slice') + monitor;
+}
+
+const SCENES = { parchment, dark: dungeon, hoard, arcane, grove, frost, forge, tide, crypt, horror };
 const cache = new Map();
 
 // The scene markup for a theme ('' when it has none, like Clean Page).

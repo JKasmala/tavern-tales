@@ -1,6 +1,6 @@
 // Offline support: the app's own files are cached so it opens without a connection.
 // Bump VERSION whenever files change; installed copies update on their next launch.
-const VERSION = 'tt-v10';
+const VERSION = 'tt-v11';
 const APP_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css', 'css/themes.css', 'js/themes.js', 'js/scenes.js', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/db.js', 'js/ui.js', 'js/changes.js', 'js/audio/recorder.js', 'js/audio/live.js', 'js/ai/assemblyai.js', 'js/ai/claude.js', 'js/voice/speech.js',

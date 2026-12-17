@@ -153,6 +153,37 @@
 [data-theme="crypt"] h1, [data-theme="crypt"] h2 { letter-spacing: .04em; }
 [data-theme="crypt"] .card.framed { border-color: #4f5e53; }
 
+/* ================= Survival Horror: steel inventory panels, a green heartbeat, an old TV ================= */
+[data-theme="horror"] {
+  --bg: #06080a; --paper: #12171c; --paper-2: #1b2229; --ink: #d8e0e5; --ink-soft: #8d9aa5;
+  --crimson: #e2453c; --crimson-2: #861212; --on-accent: #fff1ee; --gold: #8fb0cb; --gold-soft: #3a4a58;
+  --line: rgba(143, 176, 203, .2);
+  --shadow: 0 2px 0 rgba(0,0,0,.7), 0 14px 34px rgba(0,0,0,.72);
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.004 .95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .75  0 0 0 0 .82  0 0 0 0 .9  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --vignette: radial-gradient(ellipse 70% 55% at 32% 22%, rgba(190, 215, 235, .07), transparent 70%), radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.82) 100%);
+  --chrome-1: #1a2128; --chrome-2: #07090b; --chrome-ink: #c5d0d8; --chrome-hi: #eef3f6; --chrome-sub: #7c8a95;
+  --chrome-active: #62ff8f; --chrome-tint: 98, 255, 143; --chrome-border: #3a4a58;
+  --hp-1: #0d7a32; --hp-2: #62ff8f; --rod-1: #8fa3b5; --rod-2: #3a4a58;
+  --btn2-1: #4a5663; --btn2-2: #1d232a; --btn2-ink: #e3eaef; --btn2-border: #0b0e11;
+  --pop-bg: #070a0c; --pop-ink: #dfe7ec; --pop-hi: #62ff8f; --pop-err: #5a0d0d; --ok: #62ff8f; --ok-line: #2a8f4a;
+  --rec-glow: rgba(255, 50, 40, .9); --highlight: rgba(98, 255, 143, .16);
+  --font-head: "Special Elite", "Courier Prime", "Courier New", monospace;
+  --font-ui: "Share Tech Mono", "Courier New", monospace;
+  --font-prose: "Courier Prime", "Courier New", monospace;
+  --head-fx: 0 0 1px rgba(255, 90, 80, .7), 0 0 16px rgba(220, 30, 30, .35);
+  --radius: 3px;
+  --sheen: rgba(200, 225, 245, .1); --sheen-soft: rgba(200, 225, 245, .03);
+  --shadow-lg: var(--shadow), 0 26px 50px -18px rgba(0, 0, 0, .8);
+  --ring: 0 0 0 2px rgba(98, 255, 143, .4), 0 0 14px rgba(98, 255, 143, .25);
+  --hz-cur: #ffe36b;
+  --hz-screws: radial-gradient(circle at 9px 9px, #a9b6c0 0 1px, #46525c 1.6px 2.8px, rgba(0,0,0,.6) 3.2px, transparent 4px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #a9b6c0 0 1px, #46525c 1.6px 2.8px, rgba(0,0,0,.6) 3.2px, transparent 4px),
+    radial-gradient(circle at 9px calc(100% - 9px), #a9b6c0 0 1px, #46525c 1.6px 2.8px, rgba(0,0,0,.6) 3.2px, transparent 4px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #a9b6c0 0 1px, #46525c 1.6px 2.8px, rgba(0,0,0,.6) 3.2px, transparent 4px);
+  font-synthesis-weight: none;
+  color-scheme: dark;
+}
+
 /* ================= Moving backgrounds ================= */
 .app { position: relative; z-index: 1; }
 .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
@@ -355,3 +386,109 @@
 .scene.mini .sc-neb { filter: blur(12px); }
 .tt-main > .scene.mini { inset: 0; }
 .ambient svg { position: absolute; }
+
+/* ================= Survival Horror: materials, cursor and scenery =================
+   Page-level rules are scoped to html[data-theme] so they never leak into the
+   Settings preview tiles of other themes. */
+html[data-theme="horror"] body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px); opacity: .55; }
+html[data-theme="horror"] h1, html[data-theme="horror"] h2, html[data-theme="horror"] h3 { letter-spacing: .05em; font-weight: 400; }
+html[data-theme="horror"] h1 { font-size: 2.05rem; }
+html[data-theme="horror"] .brand .sub { font-family: var(--font-ui); font-size: .72rem; letter-spacing: .02em; }
+html[data-theme="horror"] .brand .name { font-weight: 400; letter-spacing: .06em; text-shadow: 0 0 10px rgba(255, 255, 255, .15); }
+
+/* sidebar: a gunmetal panel, menu items in caps, the current one held by the blinking cursor */
+html[data-theme="horror"] .sidebar { background: var(--hz-screws), var(--texture), linear-gradient(180deg, var(--chrome-1), var(--chrome-2));
+  box-shadow: inset -1px 0 0 rgba(190, 215, 235, .12), 8px 0 32px rgba(0, 0, 0, .5); }
+html[data-theme="horror"] .nav a { text-transform: uppercase; letter-spacing: .14em; border-radius: 2px; font-size: .92rem; }
+html[data-theme="horror"] .nav a.active { background: linear-gradient(90deg, rgba(98, 255, 143, .1), transparent); border-color: transparent; box-shadow: none;
+  text-shadow: 0 0 8px rgba(98, 255, 143, .65); }
+html[data-theme="horror"] .nav a.active::before { border-radius: 0; }
+html[data-theme="horror"] :is(.nav a.active, a.card, .lib-shelf)::after {
+  content: ""; position: absolute; inset: -4px; pointer-events: none; color: var(--hz-cur); --b: 2px; --l: 12px;
+  background: linear-gradient(currentColor 0 0) 0 0 / var(--l) var(--b), linear-gradient(currentColor 0 0) 0 0 / var(--b) var(--l),
+    linear-gradient(currentColor 0 0) 100% 0 / var(--l) var(--b), linear-gradient(currentColor 0 0) 100% 0 / var(--b) var(--l),
+    linear-gradient(currentColor 0 0) 0 100% / var(--l) var(--b), linear-gradient(currentColor 0 0) 0 100% / var(--b) var(--l),
+    linear-gradient(currentColor 0 0) 100% 100% / var(--l) var(--b), linear-gradient(currentColor 0 0) 100% 100% / var(--b) var(--l);
+  background-repeat: no-repeat; filter: drop-shadow(0 0 4px currentColor); opacity: 0; }
+html[data-theme="horror"] .nav a.active::after { opacity: 1; animation: hz-blink 1.1s steps(1) infinite; }
+html[data-theme="horror"] :is(a.card, .lib-shelf):is(:hover, :focus-visible)::after { opacity: 1; inset: -7px; animation: hz-blink 1.1s steps(1) infinite; }
+
+/* panels: brushed steel with a bevel and a screw in each corner */
+html[data-theme="horror"] .card { border-radius: 3px; border-color: #040608;
+  background: var(--hz-screws), linear-gradient(180deg, rgba(190, 215, 235, .05), transparent 90px), var(--texture), linear-gradient(180deg, var(--paper-2), var(--paper));
+  box-shadow: inset 1px 1px 0 rgba(190, 215, 235, .17), inset -1px -1px 0 rgba(0, 0, 0, .75), inset 0 0 0 5px rgba(0, 0, 0, .16), var(--shadow); }
+html[data-theme="horror"] .member { background: var(--hz-screws), linear-gradient(100deg, color-mix(in srgb, var(--c) 13%, transparent), transparent 50%),
+  var(--texture), linear-gradient(180deg, var(--paper-2), var(--paper)); }
+html[data-theme="horror"] .card.framed { border-color: #030405; outline-color: rgba(143, 176, 203, .16); }
+html[data-theme="horror"] .card .corner { display: none; }
+html[data-theme="horror"] .card > h2:first-child::after { width: 64px; height: 3px; border-radius: 0; background: linear-gradient(90deg, var(--crimson), transparent); }
+html[data-theme="horror"] .avatar { border-radius: 3px; box-shadow: inset 0 0 12px rgba(0, 0, 0, .7), 0 0 0 1px #030405; }
+
+/* page header: a blinking red record light */
+html[data-theme="horror"] .topbar::before { transform: none; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 8px var(--crimson); animation: hz-blink 1.6s steps(1) infinite; }
+
+/* buttons: red and steel keys with hard bevels */
+html[data-theme="horror"] .btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .14em; }
+html[data-theme="horror"] .btn:not(.ghost):not(.gold) { border-color: #2a0505; background: linear-gradient(180deg, #c92a2a, #7e1010 62%, #5a0a0a);
+  box-shadow: inset 1px 1px 0 rgba(255, 190, 180, .35), inset -1px -1px 0 rgba(0, 0, 0, .55), 0 2px 0 #020304, 0 8px 18px -8px rgba(210, 30, 30, .6); }
+html[data-theme="horror"] .btn.gold { background: linear-gradient(180deg, #4d5a67, #2a323b 62%, #1c2228); color: var(--btn2-ink);
+  box-shadow: inset 1px 1px 0 rgba(210, 230, 245, .25), inset -1px -1px 0 rgba(0, 0, 0, .6), 0 2px 0 #020304; }
+html[data-theme="horror"] .btn.ghost { border-color: rgba(143, 176, 203, .3); }
+html[data-theme="horror"] .btn.ghost:hover { background: rgba(98, 255, 143, .06); border-color: rgba(98, 255, 143, .45); color: var(--ok); }
+
+/* fields: recessed screens with a green cursor */
+html[data-theme="horror"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background-color: #05080a; border-color: #27323b; border-radius: 2px; caret-color: var(--ok); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .7); }
+html[data-theme="horror"] :is(input, select, textarea):focus { border-color: var(--ok); box-shadow: var(--ring), inset 0 2px 5px rgba(0, 0, 0, .7); }
+html[data-theme="horror"] :is(input[type="checkbox"], input[type="radio"]:not(:checked)) { border-radius: 2px; }
+html[data-theme="horror"] :is(.pill, .tabs, .tabs button, .chip, .toast, .roll-card, .dice-panel, .hp-box, .slot, .ability, .lib-search input) { border-radius: 3px; }
+html[data-theme="horror"] .dialog { border-radius: 4px; border-color: #3a4a58; }
+html[data-theme="horror"] .scroll .prose > p:first-of-type::first-letter { font-weight: 400; }
+
+/* readouts: health on a green trace, numbers on a phosphor screen */
+html[data-theme="horror"] .hp-bar { border-radius: 0; height: 12px; background: #030605; box-shadow: inset 0 0 0 1px #1d2a22; }
+html[data-theme="horror"] .hp-bar i { border-radius: 0; background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(0, 0, 0, .55) 7px 9px), linear-gradient(90deg, var(--hp-1), var(--hp-2)); }
+html[data-theme="horror"] .hp-bar i::after { display: none; }
+html[data-theme="horror"] :is(.hp-box .hp-num, .hp-big, .game-log .total, .roll-card .roll-total, .big-code, .timer) { font-family: "VT323", var(--font-ui); font-weight: 400; }
+html[data-theme="horror"] :is(.hp-box .hp-num, .hp-big) { color: var(--ok); font-size: 2.8rem; line-height: .9; text-shadow: 0 0 10px rgba(98, 255, 143, .55); }
+html[data-theme="horror"] .timer { font-size: 3rem; text-shadow: 0 0 12px rgba(255, 60, 50, .55); }
+html[data-theme="horror"] .big-code { font-size: 3.2rem; }
+html[data-theme="horror"] .game-log .total { font-size: 1.8rem; }
+html[data-theme="horror"] .roll-card .roll-total { font-size: 2.7rem; }
+@media (max-width: 820px) { html[data-theme="horror"] .tabbar { border-radius: 4px; } }
+
+/* the moving layer: a rolling TV band and film grain */
+.ambient.crt i.roll { left: 0; right: 0; top: -22vh; height: 20vh; background: linear-gradient(180deg, transparent, rgba(170, 255, 200, .05) 50%, transparent);
+  animation: hz-roll var(--d) linear infinite; }
+.ambient.crt i.grain { left: -50%; top: -50%; width: 200%; height: 200%; opacity: .09;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: hz-grain .6s steps(3) infinite; }
+.ambient.mini.crt i.roll { top: -30%; height: 30%; animation-name: hz-roll-mini; }
+@keyframes hz-roll { to { transform: translate3d(0, 145vh, 0); } }
+@keyframes hz-roll-mini { to { transform: translate3d(0, 160px, 0); } }
+@keyframes hz-grain { 0% { transform: translate3d(0, 0, 0); } 33% { transform: translate3d(-6%, 4%, 0); } 66% { transform: translate3d(5%, -5%, 0); } 100% { transform: translate3d(0, 0, 0); } }
+@keyframes hz-blink { 50% { opacity: .15; } }
+
+/* the still scene: a heartbeat monitor along the bottom, a flashlight, dripping walls */
+.scene .sc-b.ecg { height: 22vh; min-height: 130px; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.scene .ecg .grid { fill: none; stroke: #62ff8f; stroke-opacity: .05; stroke-width: 1; }
+.scene .ecg .trace { fill: none; stroke: #62ff8f; stroke-opacity: .2; stroke-width: 2; stroke-linejoin: round; }
+.scene .ecg .pulse { fill: none; stroke: #b6ffcb; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 90 910;
+  filter: drop-shadow(0 0 6px #62ff8f) drop-shadow(0 0 14px #2fd864); opacity: .7; animation: hz-trace 7s linear infinite; }
+.scene .sc-top { left: 0; top: 0; width: 100%; height: 26vh; min-height: 140px; }
+.scene .drips path { fill: #4a0707; opacity: .55; }
+.scene .flash { left: -25vmax; top: -30vmax; width: 95vmax; height: 85vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(205, 225, 240, .085), rgba(205, 225, 240, .03) 55%, transparent);
+  animation: hz-flash 9s ease-in-out infinite; }
+@keyframes hz-trace { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes hz-flash { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 1; } 30% { transform: translate3d(4vw, 2vh, 0); } 52% { opacity: 1; } 53% { opacity: .35; } 55% { opacity: 1; } 57% { opacity: .5; } 58% { opacity: 1; } 70% { transform: translate3d(1vw, 5vh, 0); } }
+.scene.mini .sc-b.ecg { height: 46%; min-height: 0; }
+.scene.mini .sc-top { height: 30%; min-height: 0; }
+.scene.mini .flash { width: 160px; height: 140px; left: -40px; top: -50px; }
+.theme-tile[data-theme="horror"] .tt-main::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 3px); }
+.theme-tile[data-theme="horror"] .tt-card { border-radius: 2px; box-shadow: inset 1px 1px 0 rgba(190, 215, 235, .17), inset -1px -1px 0 rgba(0, 0, 0, .75); }
+.theme-tile[data-theme="horror"] .tt-btn { border-radius: 2px; }
+.theme-tile[data-theme="horror"] .tt-h, .theme-tile[data-theme="horror"] .tt-name { font-weight: 400; }
+:is(.reduce-motion, .no-ambient)[data-theme="horror"] :is(.nav a.active, a.card, .lib-shelf)::after, :is(.reduce-motion, .no-ambient)[data-theme="horror"] .topbar::before { animation: none; }

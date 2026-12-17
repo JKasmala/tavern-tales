@@ -14,6 +14,7 @@ export const THEMES = [
   { id: 'forge', name: 'Infernal Forge', icon: '🔥', blurb: 'Charcoal and molten orange, with embers rising.', ambient: 'embers' },
   { id: 'tide', name: 'Corsair’s Chart', icon: '🧭', blurb: 'A sea captain’s chart, navy ink and a turning compass rose.', ambient: 'rose' },
   { id: 'crypt', name: 'Necromancer’s Crypt', icon: '💀', blurb: 'Cold stone and bone, with green fog and spirit wisps.', ambient: 'fog' },
+  { id: 'horror', name: 'Survival Horror', icon: '🧟', blurb: 'Steel inventory panels, a green heartbeat and a flickering old TV. Late-90s dread.', ambient: 'crt' },
 ];
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
@@ -56,6 +57,7 @@ export function fillAmbient(el, kind, { mini = false, motes } = {}) {
     for (let i = 0; i < (mini ? 2 : 4); i++) add('f', { y: `${rnd(-10, 50)}%`, d: dur(30, 60), delay: `-${rnd(0, 40)}s` });
     for (let i = 0; i < n(16); i++) { const d = rnd(12, 24); add('w', { x: `${rnd(0, 100)}%`, s: `${rnd(3, 7)}px`, o: rnd(0.35, 0.8).toFixed(2), d: dur(d, d), delay: `-${rnd(0, d)}s`, dx: `${rnd(-6, 6)}vw` }); }
   }
+  if (kind === 'crt') { add('roll', { d: dur(8, 11) }); add('grain', {}); }
   let extra = '';
   if (kind === 'stars') extra = SIGIL + SIGIL.replace('class="sigil"', 'class="sigil two"');
   if (kind === 'rose') extra = ROSE;
