@@ -83,7 +83,7 @@ You can also ask the Chronicler questions such as *"What was the blacksmith's na
 
 ## Customize
 In **Settings** you can change:
-- the theme: pick from 10, each previewed live. Parchment, Clean Page and Dungeon at Night, plus Dragon’s Hoard (gold foil and glinting treasure), Arcane Codex (glowing runes and stars), Elven Grove (falling leaves), Frostfang Keep (frosted glass and snow), Infernal Forge (rising embers), Corsair’s Chart (sea chart and compass rose) and Necromancer’s Crypt (green fog and spirit wisps)
+- the theme: pick from 10, each previewed live. Parchment, Clean Page and Dungeon at Night, plus Dragon’s Hoard (gold foil and glinting treasure), Arcane Codex (glowing runes and stars), Elven Grove (falling leaves), Frostfang Keep (frosted glass and snow), Infernal Forge (rising embers), Corsair’s Chart (sea chart and compass rose) and Necromancer’s Crypt (green fog and spirit wisps). Each theme also has its own scene in the background, such as castle hills, a dragon’s pile of coins, snowy peaks under an aurora or a moonlit graveyard. Turning off **Moving backgrounds** keeps the scene but stops the motion.
 - moving backgrounds on or off (they also switch off with *Turn off animations*)
 - text size
 - each speaker's color

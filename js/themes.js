@@ -1,5 +1,7 @@
 // Themes: the list shown in Settings, and the moving background each one gets.
 // Colors and fonts live in css/styles.css (classic themes) and css/themes.css (the rest).
+// The still scenery behind each theme is drawn in js/scenes.js.
+import { sceneHtml } from './scenes.js';
 
 export const THEMES = [
   { id: 'parchment', name: 'Parchment', icon: '📜', blurb: 'Candlelit paper and red wax. The classic look.', ambient: 'motes', motes: ['#d8a24a', '#f0c870'] },
@@ -61,6 +63,7 @@ export function fillAmbient(el, kind, { mini = false, motes } = {}) {
 }
 
 let layer = null;
+let sceneLayer = null;
 let current = null;
 
 // Apply the theme to the page: colors (via data-theme), the browser bar color, and the moving background.
@@ -73,8 +76,10 @@ export function applyTheme(id, { ambient = true } = {}) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta && chrome) meta.content = chrome;
   if (!layer) { layer = document.createElement('div'); layer.setAttribute('aria-hidden', 'true'); document.body.prepend(layer); }
+  if (!sceneLayer) { sceneLayer = document.createElement('div'); sceneLayer.className = 'scene'; sceneLayer.setAttribute('aria-hidden', 'true'); document.body.prepend(sceneLayer); }
   const key = `${t.id}|${ambient}`;
   if (key === current) return;
+  if (!current || current.split('|')[0] !== t.id) sceneLayer.innerHTML = sceneHtml(t.id);
   current = key;
   fillAmbient(layer, ambient ? t.ambient : null, { motes: t.motes });
 }
@@ -83,7 +88,7 @@ export function applyTheme(id, { ambient = true } = {}) {
 export function themeTile(t, selected) {
   return `<button type="button" class="theme-tile${selected ? ' sel' : ''}" data-theme="${t.id}" data-pick-theme="${t.id}" aria-pressed="${selected}" aria-label="${t.name} theme">
     <div class="tt-prev"><div class="tt-side"><i></i><i></i><i></i><i></i></div>
-      <div class="tt-main"><div class="ambient mini" data-amb="${t.ambient || ''}"></div>
+      <div class="tt-main"><div class="scene mini">${sceneHtml(t.id)}</div><div class="ambient mini" data-amb="${t.ambient || ''}"></div>
         <div class="tt-h">Aa</div><div class="tt-card"><i></i><i></i><b></b></div><div class="tt-btn">ROLL</div></div></div>
     <div class="tt-info"><div class="tt-name"><span aria-hidden="true">${t.icon}</span>${t.name}</div><div class="tt-blurb">${t.blurb}</div></div>
   </button>`;

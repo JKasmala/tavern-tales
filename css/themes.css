@@ -243,3 +243,115 @@
   .tt-name { font-size: .88rem; }
   .tt-blurb { font-size: .72rem; }
 }
+
+/* ================= Scenery (drawn by js/scenes.js) ================= */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.scene .sc { position: absolute; display: block; }
+.scene .sc-b { left: 0; bottom: 0; width: 100%; height: 34vh; min-height: 200px; }
+.scene .sc-full { inset: 0; width: 100%; height: 100%; }
+.scene .sc-glow, .scene .sc-neb, .scene .sc-aur, .scene .sc-moon { position: absolute; }
+
+/* Parchment */
+[data-theme="parchment"] .scene .sc-b { height: 30vh; }
+[data-theme="parchment"] .scene .far { fill: #6b4a24; opacity: .075; }
+[data-theme="parchment"] .scene .near { fill: #6b4a24; opacity: .1; }
+[data-theme="parchment"] .scene .birds { fill: none; stroke: #6b4a24; stroke-width: 2; opacity: .18; }
+.scene .candle { left: -15vmax; top: -20vmax; width: 70vmax; height: 70vmax; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 102, .34), rgba(255, 170, 60, .12) 35%, transparent 65%); animation: sc-flicker 5s ease-in-out infinite; }
+
+/* Dungeon at Night */
+.scene .sc-wall { top: 0; left: 0; width: min(13vw, 190px); height: 100%; }
+.scene .sc-wall.right { left: auto; right: 0; transform: scaleX(-1); }
+[data-theme="dark"] .scene .stone { fill: #000; opacity: .32; }
+.scene .torch { top: 18vh; width: 46vmin; height: 46vmin; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 70, .3), rgba(255, 120, 30, .1) 40%, transparent 68%); animation: sc-flicker 2.6s ease-in-out infinite; }
+.scene .torch.l { left: calc(min(13vw, 190px) - 23vmin); }
+.scene .torch.r { right: calc(min(13vw, 190px) - 23vmin); animation-delay: -1.3s; }
+
+/* Dragon's Hoard */
+.scene .sc-b.hoard { height: 30vh; opacity: .3; }
+.scene .hoard .coin { fill: url(#sc-coin); stroke: #6b4c14; stroke-width: 1.2; }
+.scene .hoard .coin-in { fill: none; stroke: #fff1c2; stroke-opacity: .5; stroke-width: 1; }
+.scene .hoard .gem-r { fill: #d2344b; } .scene .hoard .gem-g { fill: #2fb37a; } .scene .hoard .gem-b { fill: #3f7bd9; }
+.scene .rays { inset: 0; background: repeating-conic-gradient(from 150deg at 50% -25%, rgba(255, 214, 130, .07) 0 2.5deg, transparent 2.5deg 9deg);
+  -webkit-mask: linear-gradient(180deg, #000, transparent 75%); mask: linear-gradient(180deg, #000, transparent 75%); animation: sc-breathe 9s ease-in-out infinite; }
+
+/* Arcane Codex */
+.scene .const-l polyline { fill: none; stroke: #7ef0ff; stroke-opacity: .2; stroke-width: 1; }
+.scene .const-s circle { fill: #e8f9ff; filter: drop-shadow(0 0 4px #7ef0ff); }
+.scene .sc-neb { width: 80vmax; height: 60vmax; border-radius: 50%; filter: blur(40px); opacity: .5; animation: sc-drift 40s ease-in-out infinite alternate; }
+.scene .sc-neb.a { left: -30vmax; top: -20vmax; background: radial-gradient(closest-side, rgba(143, 114, 255, .45), transparent); }
+.scene .sc-neb.b { right: -30vmax; bottom: -25vmax; background: radial-gradient(closest-side, rgba(94, 231, 255, .28), transparent); animation-duration: 55s; animation-direction: alternate-reverse; }
+
+/* Elven Grove */
+.scene .sc-tree { bottom: 0; left: -4vw; width: min(30vw, 340px); height: 100%; }
+.scene .sc-tree.right { left: auto; right: -4vw; transform: scaleX(-1); }
+[data-theme="grove"] .scene .sc-tree { fill: #1f4d29; opacity: .1; }
+.scene .sc-b.ferns { height: 18vh; min-height: 110px; }
+.scene .ferns path { fill: none; stroke: #2f6a3b; stroke-width: 3; stroke-linecap: round; opacity: .2; }
+.scene .beams { inset: -10% -10% 0 0; background: repeating-linear-gradient(112deg, transparent 0 7%, rgba(255, 250, 205, .55) 8%, transparent 11% 17%);
+  -webkit-mask: radial-gradient(ellipse at 80% 0%, #000, transparent 70%); mask: radial-gradient(ellipse at 80% 0%, #000, transparent 70%);
+  animation: sc-sway 14s ease-in-out infinite alternate; transform-origin: 80% 0; }
+
+/* Frostfang Keep */
+.scene .sc-b.peaks { height: 38vh; }
+.scene .peaks .m1 { fill: #9dbcd8; opacity: .55; } .scene .peaks .cap { fill: #fff; opacity: .85; }
+.scene .peaks .m2 { fill: #7fa5c8; opacity: .4; } .scene .peaks .m3 { fill: #f4f9ff; opacity: .9; }
+.scene .sc-aur { left: -10vw; width: 120vw; height: 24vh; border-radius: 50%; filter: blur(36px); mix-blend-mode: multiply; opacity: .4; animation: sc-aurora 22s ease-in-out infinite alternate; }
+.scene .sc-aur.a { top: 4vh; background: linear-gradient(90deg, transparent 5%, #6fe3c8 30%, #7aa6ff 60%, #b08cff 80%, transparent 95%); transform: skewY(-5deg); }
+.scene .sc-aur.b { top: 14vh; height: 14vh; background: linear-gradient(90deg, transparent 10%, #87f0d4 40%, #6fb2ff 70%, transparent 90%); transform: skewY(4deg); animation-duration: 30s; animation-direction: alternate-reverse; }
+
+/* Infernal Forge */
+.scene .sc-b.rock { height: 28vh; }
+.scene .rock .rock { fill: #050201; opacity: .92; }
+.scene .rock .crack path { fill: none; stroke: #ff6a1a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px #ff5a10); animation: sc-seam 4s ease-in-out infinite; }
+.scene .rock .anvil { fill: #0a0403; stroke: #ff8a3c; stroke-opacity: .55; stroke-width: 1.6; }
+
+/* Corsair's Chart */
+.scene .rhumb path { fill: none; stroke: #1b4f72; stroke-opacity: .07; stroke-width: 1; }
+.scene .sc-wave { left: 0; bottom: 0; width: 200vw; height: 16vh; min-height: 90px; animation: sc-waves 60s linear infinite; }
+.scene .sc-wave path { fill: #1b4f72; }
+.scene .sc-wave.w1 { opacity: .05; bottom: 4vh; animation-duration: 90s; }
+.scene .sc-wave.w2 { opacity: .07; bottom: 1vh; animation-duration: 70s; animation-direction: reverse; }
+.scene .sc-wave.w3 { opacity: .09; animation-duration: 50s; }
+.scene .sc-ship { left: 6vw; bottom: calc(4vh + 9vh); width: min(18vmin, 150px); height: min(16vmin, 136px); opacity: .26; animation: sc-bob 6s ease-in-out infinite; transform-origin: 50% 90%; }
+.scene .sc-ship .hull { fill: #1b2a36; } .scene .sc-ship .mast { stroke: #1b2a36; stroke-width: 3; fill: none; }
+.scene .sc-ship .sail { fill: #f6efdc; stroke: #1b2a36; stroke-width: 2; } .scene .sc-ship .flag { fill: #8f1d14; }
+
+/* Necromancer's Crypt */
+.scene .sc-moon { top: 7vh; right: 10vw; width: 15vmin; height: 15vmin; min-width: 70px; min-height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #f2fbe9, #c9dcc2 55%, #94ab90); opacity: .5;
+  box-shadow: 0 0 40px 10px rgba(190, 240, 190, .25), 0 0 140px 50px rgba(120, 220, 140, .08); }
+.scene .sc-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 62% 58%, rgba(90, 110, 90, .35) 0 9%, transparent 10%), radial-gradient(circle at 34% 64%, rgba(90, 110, 90, .28) 0 6%, transparent 7%), radial-gradient(circle at 56% 30%, rgba(90, 110, 90, .25) 0 5%, transparent 6%); }
+.scene .sc-b.yard { height: 30vh; }
+.scene .yard path { fill: #020302; }
+.scene .yard .fence { fill: none; stroke: #020302; stroke-width: 3; }
+.scene .yard .branch path { stroke: #020302; stroke-linecap: round; fill: none; }
+
+@keyframes sc-flicker { 0%, 100% { opacity: 1; } 22% { opacity: .82; } 40% { opacity: .95; } 61% { opacity: .78; } 80% { opacity: .92; } }
+@keyframes sc-breathe { 50% { opacity: .55; } }
+@keyframes sc-drift { to { transform: translate3d(12vw, 8vh, 0) scale(1.15); } }
+@keyframes sc-sway { from { transform: rotate(-2deg); opacity: .8; } to { transform: rotate(2deg); opacity: 1; } }
+@keyframes sc-aurora { from { translate: -6vw 0; opacity: .25; } to { translate: 6vw 2vh; opacity: .5; } }
+@keyframes sc-seam { 50% { stroke-opacity: .35; } }
+@keyframes sc-waves { to { transform: translateX(-50%); } }
+@keyframes sc-bob { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+.no-ambient .scene *, .reduce-motion .scene * { animation: none !important; }
+
+/* Scenery inside the small previews in Settings */
+.scene.mini { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.scene.mini .sc-b, .scene.mini .sc-b.hoard, .scene.mini .sc-b.peaks, .scene.mini .sc-b.rock, .scene.mini .sc-b.yard { height: 42%; min-height: 0; }
+.scene.mini .sc-b.ferns { height: 26%; min-height: 0; }
+.scene.mini .sc-wall { width: 14%; }
+.scene.mini .sc-tree { width: 34%; }
+.scene.mini .sc-wave { width: 200%; height: 26%; min-height: 0; }
+.scene.mini .sc-wave.w1 { bottom: 8%; } .scene.mini .sc-wave.w2 { bottom: 3%; }
+.scene.mini .sc-ship { width: 22px; height: 20px; left: 6%; bottom: 20%; }
+.scene.mini .sc-moon { width: 20px; height: 20px; min-width: 0; min-height: 0; top: 10%; right: 10%; }
+.scene.mini .torch { width: 60px; height: 60px; top: 10%; }
+.scene.mini .torch.l { left: -16px; } .scene.mini .torch.r { right: -16px; }
+.scene.mini .sc-aur { height: 30%; filter: blur(10px); }
+.scene.mini .sc-neb { filter: blur(12px); }
+.tt-main > .scene.mini { inset: 0; }
+.ambient svg { position: absolute; }
